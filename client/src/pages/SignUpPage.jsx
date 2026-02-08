@@ -1,127 +1,36 @@
-import { useForm } from "react-hook-form"
-import { useDispatch, useSelector } from "react-redux"
-import { useNavigate, Link } from "react-router-dom"
-import { signUpUser } from "../services/authService"
-
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-
-const SignUpPage = () => {
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
-  const { register: registerState } = useSelector((state) => state.auth)
-
-  const {
-    register,
-    handleSubmit,
-    setError,
-    formState: { errors },
-  } = useForm()
-
-  const onSubmit = async (data) => {
-    if (data.password !== data.confirmPassword) {
-      setError("confirmPassword", { message: "Mật khẩu không khớp" })
-      return
-    }
-
-    try {
-      await signUpUser(
-        { username: data.username, password: data.password },
-        dispatch,
-        navigate
-      )
-    } catch (e) {
-      console.error("Sign up error:", e)
-    }
-  }
-
+import { GalleryVerticalEnd } from "lucide-react"
+import { SignupForm } from "@/components/signup-form"
+export default function SignupPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted px-4">
-      <Card className="w-full max-w-sm">
-        <CardHeader className="space-y-1 text-center">
-          <CardTitle className="text-2xl">Đăng ký</CardTitle>
-          <CardDescription>Tạo tài khoản mới</CardDescription>
-        </CardHeader>
-
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            {/* Username */}
-            <div className="space-y-2">
-              <Label htmlFor="username">Username</Label>
-              <Input
-                id="username"
-                placeholder="username"
-                {...register("username", { required: "Username là bắt buộc" })}
-              />
-              {errors.username && (
-                <p className="text-sm text-destructive">
-                  {errors.username.message}
-                </p>
-              )}
+    <div className="grid min-h-svh lg:grid-cols-2">
+      <div className="flex flex-col gap-4 p-6 md:p-10">
+        <div className="flex justify-center gap-2 md:justify-start">
+          <a href="#" className="flex items-center gap-2 font-medium">
+            <div className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-md">
+              <GalleryVerticalEnd className="size-4" />
             </div>
-
-            {/* Password */}
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                {...register("password", { required: "Password là bắt buộc" })}
-              />
-              {errors.password && (
-                <p className="text-sm text-destructive">
-                  {errors.password.message}
-                </p>
-              )}
-            </div>
-
-            {/* Confirm Password */}
-            <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirm password</Label>
-              <Input
-                id="confirmPassword"
-                type="password"
-                {...register("confirmPassword", {
-                  required: "Vui lòng xác nhận mật khẩu",
-                })}
-              />
-              {errors.confirmPassword && (
-                <p className="text-sm text-destructive">
-                  {errors.confirmPassword.message}
-                </p>
-              )}
-            </div>
-
-            {/* Error */}
-            {registerState.error && (
-              <Alert variant="destructive">
-                <AlertDescription>Đăng ký thất bại</AlertDescription>
-              </Alert>
-            )}
-
-            {/* Submit */}
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={registerState.isFetching}
-            >
-              {registerState.isFetching ? "Đang xử lý..." : "Đăng ký"}
-            </Button>
-          </form>
-
-          <div className="mt-4 text-center text-sm">
-            Đã có tài khoản?{" "}
-            <Link to="/signin" className="underline">
-              Đăng nhập
-            </Link>
+           SMA Smart Device
+          </a>
+        </div>
+        <div className="flex flex-1 items-center justify-center">
+          <div className="w-full max-w-xs">
+            <SignupForm />
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
+      <div className="bg-muted relative hidden lg:block">
+        <img
+          src="https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?q=80&w=1000&auto=format&fit=crop" 
+          alt="SMA Garage System"
+          className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
+        />
+        {/* Lớp phủ overlay để hình ảnh trông chuyên nghiệp hơn */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-12 lg:block">
+           <p className="text-white text-lg font-medium">
+             Hệ thống quản lý và phân phối thiết bị thông minh cho Garage - SMA.
+           </p>
+        </div>
+      </div>
     </div>
   )
 }
-
-export default SignUpPage

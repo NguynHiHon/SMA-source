@@ -7,14 +7,14 @@ import {
     registerSuccess,
     registerFailure,
     logout
-} from '../redux/clices/authSlice';
-import { setAccessToken, clearToken } from '../redux/clices/tokenSlice';
+} from '../redux/slices/authSlice';
+import { setAccessToken, clearToken } from '../redux/slices/tokenSlice';
 
 // Sign In
 export const signInUser = async (user, dispatch, navigate) => {
     dispatch(loginStart());
     try {
-        const res = await axiosPublic.post('/api/auth/signIn', user);
+        const res = await axiosPublic.post('/api/auth/signin', user);
 
         // Dispatch user info vào authSlice
         const userwithoutToken = { ...res.data.user };
@@ -42,7 +42,8 @@ export const signInUser = async (user, dispatch, navigate) => {
 export const signUpUser = async (user, dispatch, navigate) => {
     dispatch(registerStart());
     try {
-        const res = await axiosPublic.post('/api/auth/signUp', user);
+        // 'user' truyền vào từ form đã có { username, email, password }
+        const res = await axiosPublic.post('/api/auth/signup', user); 
         dispatch(registerSuccess());
         navigate("/signin");
         return res.data;
@@ -55,7 +56,7 @@ export const signUpUser = async (user, dispatch, navigate) => {
 // Sign Out
 export const signOutUser = async (dispatch, navigate) => {
     try {
-        await axiosPublic.post('/api/auth/signOut');
+        await axiosPublic.post('/api/auth/signoutsession');
         dispatch(logout());
         dispatch(clearToken());
         navigate('/');
